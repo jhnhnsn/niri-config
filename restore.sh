@@ -26,6 +26,15 @@ for f in "$REPO_DIR"/niri/dms/*.kdl; do
   cp "$f" "$NIRI_DST/dms/$name"
 done
 
+# Helper scripts spawned from config.kdl (lid switch handler).
+for f in "$REPO_DIR"/niri/*.sh; do
+  [ -e "$f" ] || continue
+  name="$(basename "$f")"
+  backup "$NIRI_DST/$name"
+  cp "$f" "$NIRI_DST/$name"
+  chmod +x "$NIRI_DST/$name"
+done
+
 # Per-machine: config.kdl includes dms/outputs.kdl, but monitor layout differs
 # per machine, so it is not tracked. Keep an existing one; otherwise create an
 # empty file (niri then auto-detects outputs). Configure it later with `niri msg outputs`.
@@ -54,6 +63,17 @@ echo "==> Restoring Ghostty config to $HOME/.config/ghostty"
 mkdir -p "$HOME/.config/ghostty"
 backup "$HOME/.config/ghostty/config"
 cp "$REPO_DIR/ghostty/config" "$HOME/.config/ghostty/config"
+
+# The Ghostty config sets font-family = "CaskaydiaCove Nerd Font".
+echo "==> Installing CaskaydiaCove Nerd Font (ttf-cascadia-code-nerd)"
+if pacman -Qi ttf-cascadia-code-nerd >/dev/null 2>&1; then
+  echo "  already installed"
+elif command -v pacman >/dev/null 2>&1; then
+  sudo pacman -S --needed --noconfirm ttf-cascadia-code-nerd \
+    || echo "  (install failed; run: sudo pacman -S ttf-cascadia-code-nerd)"
+else
+  echo "  (pacman not found; install CaskaydiaCove Nerd Font manually)"
+fi
 
 echo "==> Restoring herdr config to $HOME/.config/herdr"
 mkdir -p "$HOME/.config/herdr"
