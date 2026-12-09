@@ -1,0 +1,18 @@
+// Mac-style capture (⌘⇧3/4/5). Scripts in ~/.local/bin; each screenshot opens in satty for
+// markup. Included after dms/binds.kdl so these replace DMS's Mod+Shift+3/4/5 (move to
+// workspace), which move to Mod+Ctrl+Shift+3/4/5.
+binds {
+    Mod+Shift+3 hotkey-overlay-title="Screenshot: full screen" { spawn "macshot" "full"; }
+    Mod+Shift+4 hotkey-overlay-title="Screenshot: select region" { spawn "macshot" "region"; }
+    // focus-follows-mouse is on, so the focused window is the one under the cursor.
+    Mod+Alt+Shift+4 hotkey-overlay-title="Screenshot: window under the cursor" { spawn "macshot" "window"; }
+    Mod+Shift+5 hotkey-overlay-title="Capture menu (screen, window, portion, record)" { spawn "macshot" "menu"; }
+    Mod+Ctrl+Shift+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+Shift+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+Shift+5 { move-column-to-workspace 5; }
+}
+
+window-rule {
+    match app-id=r#"^com\.gabm\.satty$"#
+    open-floating true
+}

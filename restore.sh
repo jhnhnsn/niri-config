@@ -26,7 +26,7 @@ for f in "$REPO_DIR"/niri/dms/*.kdl; do
   cp "$f" "$NIRI_DST/dms/$name"
 done
 
-# Helper scripts spawned from config.kdl (lid switch handler).
+# Helper scripts spawned from config.kdl (lid switch, power key, lock).
 for f in "$REPO_DIR"/niri/*.sh; do
   [ -e "$f" ] || continue
   name="$(basename "$f")"
@@ -34,6 +34,15 @@ for f in "$REPO_DIR"/niri/*.sh; do
   cp "$f" "$NIRI_DST/$name"
   chmod +x "$NIRI_DST/$name"
 done
+
+# Extra files included from config.kdl (mac-capture.kdl binds).
+backup "$NIRI_DST/mac-capture.kdl"
+cp "$REPO_DIR/niri/mac-capture.kdl" "$NIRI_DST/mac-capture.kdl"
+
+# Quickshell config started by lock.sh (displays off after idle at lock screen).
+mkdir -p "$NIRI_DST/lock-idle"
+backup "$NIRI_DST/lock-idle/shell.qml"
+cp "$REPO_DIR/niri/lock-idle/shell.qml" "$NIRI_DST/lock-idle/shell.qml"
 
 # Per-machine: config.kdl includes dms/outputs.kdl, but monitor layout differs
 # per machine, so it is not tracked. Keep an existing one; otherwise create an
